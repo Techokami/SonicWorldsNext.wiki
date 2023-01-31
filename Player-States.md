@@ -1,4 +1,5 @@
-## Todo: Brief explanation of how the player is essentially managed with a finite state machine goes here
+## Player State Machine
+Todo: Brief explanation of how the player is essentially managed with a finite state machine goes here
 
 Player.tscn contains a child node 'States' which contains each player action state as a child of the master States node.
 
