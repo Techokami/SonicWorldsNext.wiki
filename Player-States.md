@@ -1,9 +1,9 @@
-## Player State Machine
+# Player State Machine
 Todo: Brief explanation of how the player is essentially managed with a finite state machine goes here
 
 Player.tscn contains a child node 'States' which contains each player action state as a child of the master States node.
 
-## States
+# States
 
 ### Normal
 The nominal state for when the player is on the ground idling/walking/running/crouching/looking up.
@@ -55,5 +55,5 @@ Knuckles specific double jump action. Terminal velocity is dramatically decrease
 ### WallClimb
 Knuckles specific action that follows from glide. Allows the player to move up and down the side of vertical walls. This usually only works on tile walls in the main series and there are some surfaces that tend to prevent climbing.
 
-## Adding a new state
+# Adding a new state
 It is very likely that you will need to add new states in the course of developing new gimmicks, characters, and other features. In order to add a new state, a node with the name of the state should be added to the Player.tscn entity's 'States' node. The order of the nodes is important here and it must match that of the STATES enumerator in Player.gd. The length of the STATES enumerator should also always be consistent with the number of children of the States node in Player.gd. Note that within the enumerator, state names are capitalized. The names of the states in the enumerator should correspond to the names of the state nodes in Player.gd, but the name has no impact on the bahavior, only the order does. (This could be a potential target for future refactoring).
