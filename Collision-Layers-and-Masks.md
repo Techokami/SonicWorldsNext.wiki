@@ -16,6 +16,7 @@ and mask.
 
 ### 5-12 - Terrain Layers (high) / (low)
 ![image](https://user-images.githubusercontent.com/7477617/217133923-391cc63a-0270-49b1-8b59-e6d2fc5de6c7.png)
+
 These terrain layers are used with the layering system that the engine uses to enable features like loop-de-loops and pieces of level geometry that wind around each other. When a player passes through a LayerSwitcher (the three grey boxes with the red and blue numbers on them) in the picture above, the player will have their collision essentially deactivated for the layer that opposed the one they shifted to. All collision on the normal layer will still be enabled, but for example if a player is put on the Low layer, they will only interact with normal layer and lower layer and not interact with upper layer. If the player is put on the Higher layer, theyw ill only interact with the upper layer and normal layer and not with the lower layer.
 
 In the picture above, if the player is entering the loop from the left, they will pass through the LayerSwitcher and be put on the Low layer allowing them to pass through the blue rectangle while still walking on top of the red rectangle. There is another LayerSwitcher on the top of the loop-de-loop which moves the player to the upper layer if they pass through from right to left which will enable them to walk on the side of the blue rectangle while pass through the right rectangle. This works in reverse if the player comes from below.
@@ -24,6 +25,7 @@ In the picture above, if the player is entering the loop from the left, they wil
 9-12 repeat the four layers from the simple terrain layers for low.
 
 ![image](https://user-images.githubusercontent.com/7477617/217134881-929dedb6-e144-4e33-828e-e0939dbddd1e.png)
+
 Layer Switchers can be configured in the Inspector tab using exported variables. In the previous example, the red only layer switcher is configured to always put players on the lower layer and has a horizontal orientation. The blue only layer is configured to always put players on the top layer and has a vertical orientation. The layer switcher at the top of the loop-de-loop is configured to put the player in the lower layer if they pass through from left to right while it is configured to put them on the upper layer if they pass through from right to left. It is also configured in horizontal orientation. The orientation of the layer determines whether the directions of effect for the LayerSwitcher are left/right or up/down.
 
 DW's note: Left/Right Layer are a little less than obvious in meaning when the orientation is vertical.
