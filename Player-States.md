@@ -24,7 +24,7 @@ If while crouching (note that crouching takes place in the normal state and is n
 A Sonic-specific ability that is like spindash, but activated while looking up instead of crouching. Doesn't involve manual revving, instead the power increases of the course of about half a second until it reaches its maximum. The main difference is that the player transitions back to the normal state instead of the rolling state.
 
 ### Animation
-???
+Animation is a catch-all state that can be used by objects and events that want to put a player into various animation states, but you don't want to assign any complex behavior to the state itself. See the CNZ Barrel gimmick, the Vertical Bar Gimmick, and the Vertical Pylon gimmick for examples.
 
 ### Hit
 When damaged by something and the player won't die from it, they go into a hurt state which involves getting knocked either left or right and after landing they transition back to the normal state with some amount of invulnerability time.
@@ -34,6 +34,7 @@ If a player is crushed, falls below the boundary of the playfield/hits a death c
 
 ### CorkScrew
 Used by the CorkScrew gimmick. This functions similarly to normal while playing a unique animation, but with the player always being assumed to be in contact with the ground unless their absolute speed value falls below the value needed to maintain against gravity (which will make them fall off). The gimmick must be entered from the ground state to activate the corkscrew state.
+
 ### JumpCancel
 ???
 
