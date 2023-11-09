@@ -1,13 +1,13 @@
 Levels in Godot are just scenes. And a scene is just a collection of objects. Sonic Worlds Next levels can be as simple or as complex as you want in terms of structure, so this article is mostly just to provide some helpful tips.
 
 ## Making a new level
-If you want to make things easy on yourself, duplicate the BaseZone or the ChunkZone, and delete all the of the nodes below 'Player'. You now have an empty level with nothing but the necessary hud elements, your player start position, and a skeleton of a parallax background.
+If you want to make things easy on yourself, duplicate the BaseZone and delete all the of the nodes below 'Player'. You now have an empty level with nothing but the necessary hud elements, your player start position, and a skeleton of a parallax background.
 
 ## Setting your level's name
 Select the 'HUD' object and give your stage a name by editing your script variables in the Inspector tab. 'Zone Name' is the phrase on Top, 'Zone' is the bottom word (usually 'Zone' going from the context of the main trilogy of Genesis Sonic games). You can set whatever you want for both of them of course. Lastly you can give your stage an 'Act' number by tweaking the 'Act' variable. You can even set it to 0 to just not have an act number.
 
 ## Next Steps
-From here, it's on you to decide what is going to go into your stage. It is recommended that you start with kind of tilemap similar to what you see in the 'Default' node of BaseZone.tscn or as the children of the 'Chunk' node of ChunkZone (a slightly more complicated but also potentially much faster to use system). We'll likely have a page on that soon, so stay tuned.
+From here, it's on you to decide what is going to go into your stage. It is recommended that you start with a tilemap similar to what you see in the 'Default' node of BaseZone.tscn -- the tilemap is generally going to form the majority of the terrain in most levels.
 
 ## Making your level playable
 In order to make your level playable, you need to first load into the scene. You can of course play the scene from Godot using the 'Play Scene' button or F6, but you probably want to be able to get there from either the level select tool or by completing another level.
