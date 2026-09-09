@@ -3,31 +3,32 @@ Todo: Brief explanation of how the player is essentially managed with a finite s
 
 <img width="266" height="265" alt="image" src="https://github.com/user-attachments/assets/910f69e4-7e03-49ad-bf7a-75a066efd158" />
 
-Player.tscn contains a child node 'States' which contains each player action state as a child of the master States node. Each state corresponds to an element in the STATES enumerator in the Player.gd script, where the length and order of the child nodes of the 'States' node must match the length and order of the elements in the STATES enumerator.
+Player.tscn contains a child node 'States' which contains each player action state as a child of the master States node. Each state corresponds to an element in the `STATES` enumerator in the Player.gd script, where the length and order of the child nodes of the 'States' node must match the length and order of the elements in the `STATES` enumerator.
 
 To switch to another state, just simply use the `set_state` function. This functions allows for two parameters:
-- `newState`: This is the new state you'd wanna switch to. When you supply the state, the function sets the current state for the new one, enables the processing for the new state and disables it for the current state. This ensures the player is in one state at a time.
+- `newState`: This is the new state you'd wanna switch to. When you supply the state, the function sets the current state for the new one, enables the processing for the new state and disables it for the old state. This ensures the player is only in one state at a time.
 - `forceMask`: An optional Vector2 parameter that changes the player's hitbox.
 
 For example, you can call it like this:
-```
-# The player variable is the reference to the player you wanna switch their state
-# You can mention the state like this: PlayerChar.STATES, which will access the STATES enumerator from the player's PlayerChar class
-player.set_state(PlayerChar.STATES.AIR, currentHitbox.NORMAL)
+```GDScript
+# Assuming that the player you wanna switch their state is referenced in the 'player' variable,
+# you can mention the state like this: PlayerChar.STATES, which will access the STATES enumerator from the player's PlayerChar class.
+# For the second parameter, you can use one of the player's predefined hitboxes, or you can just give it any size you want as a Vector2.
+player.set_state(PlayerChar.STATES.AIR, player.currentHitbox.HORIZONTAL)
 
-# You can also say player.STATES, which will access the enumerator from the player itself (using the PlayerChar class to access STATES is recommended)
+# You can also say player.STATES, which will access the enumerator from the player itself. (using the PlayerChar class to access STATES is recommended)
 # Note that the second parameter is optional and you can leave it empty like this:
 player.set_state(player.STATES.ANIMATION)
 ```
 
-Note: There are certain states that you shouldn't switch to with this function, as the player already has functions that switches the player to these states along with relevant functionality, like Jump or Hit.
+Note: There are certain states where switching to them is not recommended, as the player already has functions that switches the player to these states along with relevant functionality, like Jump or Hit. For this, you can see the Player.gd script.
 
 # States
 
 ### Normal
 The nominal state for when the player is on the ground idling/walking/running/crouching/looking up/skidding/balancing. Basically, it manages most of the animations related to being on the ground (and not rolling), and also manages the slope factor when going through slopes and inclines.
 
-Note: Since the normal state manages the animations, it's not really a good idea to make the player play an animation while in this state. You may wanna use the Animation state for this, instead. (remember to switch out of the Animation state back to the normal state)
+Note: Since the normal state manages the animations, it's not really a good idea to make the player play an animation while in this state. You may wanna use the Animation state for this, instead.
 
 ### Air
 The standard air state for when a player is airborne, but not the result of a jump action.
@@ -35,7 +36,7 @@ The standard air state for when a player is airborne, but not the result of a ju
 ### Jump
 As with air, but the result of the player jumping. While jumping, players can activate a character-dependent double-jump action.
 
-Note: This is one of the states that you shouldn't directly switch to, as the player has an `action_jump` function that makes the player jump. Don't use `set_state` to switch to this state unless you wanna make a unique jump behaviour for your gimmick or ability (check the Wallclimb script), especially if you wanna allow the double-jump abilities unlike in the Air state.
+Note: This is one of the states where it isn't recommended to directly switch to, as the player already has an `action_jump` function that makes the player jump. Don't switch to this state unless you wanna make a unique jump behavior for your gimmick or ability (check the WallClimb.gd script), especially if you wanna allow the double-jump abilities unlike in the Air state.
 
 ### Roll
 If a player presses down in the normal state, the player will enter the rolling state. While rolling, the roll animation plays, the player gains speed more quickly while going down slopes, but loses much of his directional influence. (holding against the direction of travel decelerates less, holding with the direction of travel accelerates less)
@@ -48,6 +49,8 @@ A Sonic-specific ability that is like spindash, but activated while looking up i
 
 ### Animation
 Animation is a catch-all state that can be used by objects and events that want to put a player into various animation states, but you don't want to assign any complex behavior to the state itself. See the CNZ Barrel gimmick, the Vertical Bar Gimmick, and the Vertical Pylon gimmick for examples.
+
+Note: Remember to switch out of the this state back to the normal or air state to regain normal controls.
 
 ### Hit
 When damaged by something and the player won't die from it, they go into a hurt state which involves getting knocked either left or right and after landing they transition back to the normal state with some amount of invulnerability time.
@@ -88,11 +91,13 @@ Knuckles specific action that follows from glide. Allows the player to move up a
 # Adding a new state
 It is very likely that you will need to add new states in the course of developing new gimmicks, characters, and other features. In order to add a new state, a node with the name of the state should be added as a child to the Player.tscn entity's 'States' node, then attach a script to it. Your script should inherit from the `PlayerState` class.
 
-Also, the `PlayerState` class provides a `parent` variable that references the player, which you can use to directly control the player. From here, you can use `_ready` (for initializing the state itself), `_process` (for animation-related processes) and `_physics_process` (for physics-related processes) like any typical node in Godot does. Additionally, the `PlayerState` class provides two additional functions that you can override in the script of your state if you want:
+The `PlayerState` class provides a `parent` variable that references the player, which you can use to directly control the player. From here, you can use `_ready` (for initializing the state itself), `_process` (for animation-related processes) and `_physics_process` (for physics-related processes) like any typical node in Godot does. Additionally, the `PlayerState` class provides two additional functions that you can override in the script of your state if you want:
 
-- `state_activated`: Invoked when the player enters this state.
-- `state_exit`: Invoked when the player exits this state.
+- `state_activated()`: Invoked when the player enters this state.
+- `state_exit()`: Invoked when the player exits this state.
 
 You can use any of the two for stuff like resetting a value for the player or the state itself.
 
-Note: The order of the nodes is important here and it must match that of the STATES enumerator in Player.gd. The length of the STATES enumerator should also always be consistent with the number of children of the States node in Player.gd. Note that within the enumerator, state names are capitalized. The names of the states in the enumerator should correspond to the names of the state nodes in Player.gd, but the name has no impact on the bahaviour, only the order does. (This could be a potential target for future refactoring, expect some improvements to the state system soon.)
+Also, the `PlayerState` class provides an `invulnerability` flag that you can set to true in your state to prevent the player from being crushed when they're in this state.
+
+Note: The order of the nodes is important here and it must match that of the `STATES` enumerator in Player.gd. The length of the `STATES` enumerator should also always be consistent with the number of children of the States node in Player.gd. Note that within the enumerator, state names are capitalized. The names of the states in the enumerator should correspond to the names of the state nodes in Player.gd, but the name has no impact on the behavior, only the order does. (This could be a potential target for future refactoring, expect some improvements to the state system soon.)
