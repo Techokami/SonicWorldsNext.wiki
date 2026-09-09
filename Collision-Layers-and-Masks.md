@@ -9,9 +9,9 @@ This is just a skeleton article for now.
 4. Bottom Solid - prevents players from entering from below.
 
 For most tiles on the default layer and for hard platforms that you don't want the player passing through in any way, you should have all
-four of these layers turned on in the 'Mask' section of your configuration.
+four of these layers turned on in the 'Layer' section of your configuration.
 
-For tiles and other objects that you want players to be able to jump through but still stand on, you want to use only layer 1 for mask.
+For tiles and other objects that you want players to be able to jump through but still stand on, you want to use only layer 1 for the 'Layer' section.
 
 ### 5-12 - Terrain Layers (high) / (low)
 ![image](https://user-images.githubusercontent.com/7477617/217133923-391cc63a-0270-49b1-8b59-e6d2fc5de6c7.png)
@@ -23,7 +23,7 @@ In the picture above, if the player is entering the loop from the left, they wil
 5-8 repeat the four layers from the simple terrain layers on the high.
 9-12 repeat the four layers from the simple terrain layers for low.
 
-![image](https://user-images.githubusercontent.com/7477617/217134881-929dedb6-e144-4e33-828e-e0939dbddd1e.png)
+<img width="270" height="393" alt="image" src="https://github.com/user-attachments/assets/f9de0f41-76f3-41b4-a787-d26ec16a5a22" />
 
 Layer Switchers can be configured in the Inspector tab using exported variables. In the previous example, the red only layer switcher is configured to always put players on the lower layer and has a horizontal orientation. The blue only layer is configured to always put players on the top layer and has a vertical orientation. The layer switcher at the top of the loop-de-loop is configured to put the player in the lower layer if they pass through from left to right while it is configured to put them on the upper layer if they pass through from right to left. It is also configured in horizontal orientation. The orientation of the layer determines whether the directions of effect for the LayerSwitcher are left/right or up/down.
 
