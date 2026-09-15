@@ -1,5 +1,3 @@
-Skeleton wip page lol.. (This page is very wip, I gotta edit it when I have free time)
-
 # Adding a new character
 Unfortunately, the process of adding characters is currently pretty difficult, so we plan for an upcoming player refactor that will hopefully make the process a bit easier. For now, this page will focus on adding new characters.
 
