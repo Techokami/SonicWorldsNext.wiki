@@ -1,9 +1,9 @@
-Welcome to the SonicWorldsNext wiki!
+Current version targeted by the wiki - 4.3
 
-This wiki serves as a tutorial for doing some basic stuff using the framework, like adding new characters, levels and gimmicks.
+The purpose of this wiki is to provide less technical, higher level documentation on how to perform common tasks with the Sonic Worlds Next framework as well as to provide some technical documentation on parts of the engine that aren't easily commented in code.
 
-Of course, before you start using this framework, you must have some basic knowledge in the Godot engine, and for this, you can find many beginner-friendly tutorials for learning Godot, and you can also check the official documentation, whether online or inside the Godot editor by clicking the 'Search Help' in the script editor or by simply pressing F1. You can also check some more detailed information about internal properties and methods introduced by the framework itself. (TODO the in-editor framework documentation is still wip. Coming soon!)
+Before using this framework, please be aware that the framework in use is of above average level complexity for a Godot project. Please familiarize yourself with how to use Godot at a beginner level before opening discussions in the forum about how to do things. Excellent beginner level resources for Godot exist on Youtube and other video hosting platforms as well as websites such as GDQuest. The maintainers of Godot also provide excellent documentation specific to the default classes and objects of every version of the engine.
 
-Also, don't forget that the best way to get used to the framework is by exploring it a lil bit, finding out how some parts, if not every part of it works. Plus, you don't need to restrict yourself to the limits of the framework, you can modify it for your fangame if you want to and are able to do it. This wiki is just intended as a beginner-friendly tutorial for basic stuff.
+Additionally, you can review detailed information on internal properties and methods introduced by the framework itself. (Note: In-editor documentation for framework-specific features is currently in progress and coming soon.)
 
-Note: The content of the wiki targets the 4.3-release version of the framework. Some stuff is subject to change.
+This wiki is currently very incomplete and users are encouraged to explore the engine themselves rather than to rely entirely on the documentation here. Please be aware that this wiki is updated by volunteers and may not always be up to date with the current development version of the engine. Users without wiki editing access are encouraged to make threads on the discussion boards if they find gaps in that mission such as out of date documentation and parts of documentation that they feel are lacking.
