@@ -1,5 +1,5 @@
 # Adding a new character
-Unfortunately, the process of adding characters is currently pretty difficult, so we plan for an upcoming player refactor that will hopefully make the process a bit easier. For now, this page will focus on adding new characters.
+Unfortunately, the process of adding characters is currently pretty difficult, so we plan for an upcoming player refactor that will hopefully make the process a bit easier. For now, this page will focus on just adding new characters and not on making them have their own mechanics.
 
 # Adding a character in 4.3
 
