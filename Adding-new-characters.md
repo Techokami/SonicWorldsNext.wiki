@@ -9,26 +9,26 @@ Unfortunately, the process of adding characters is currently pretty difficult, s
 
 3. Once you have your player scene created and in a state that you like, open Scripts/Global/Global.gd and add your character's name to the `CHARACTERS` enum.
 
-<img width="967" height="210" alt="image" src="https://github.com/user-attachments/assets/2f93430f-b33c-4e0f-9c80-d6fa0eaf882d" />
+<img  alt="image" src="https://github.com/user-attachments/assets/2f93430f-b33c-4e0f-9c80-d6fa0eaf882d" />
 
 
 4. Open Scripts/Player/Player.gd - Find the section where character scenes are populated in the playerskins array. Add your character here. Optionally you may go above and create a hitboxes entry for your character, but for this tutorial we are assuming Feels proportions are identical to Sonic's and are just reusing his hitboxes array.
 
-<img width="907" height="251" alt="image" src="https://github.com/user-attachments/assets/92b70ec6-9595-4513-8b0a-9a113cf9d524" />
+<img  alt="image" src="https://github.com/user-attachments/assets/92b70ec6-9595-4513-8b0a-9a113cf9d524" />
 
-<img width="1420" height="182" alt="image" src="https://github.com/user-attachments/assets/a15c3b6b-40b4-48bd-8913-1fb8898b801c" />
+<img alt="image" src="https://github.com/user-attachments/assets/a15c3b6b-40b4-48bd-8913-1fb8898b801c" />
 
 5. Open Scene/Presentation/CharacterSelect.tscn - Here you will add a new Sprite2D node for your character. You may repurpose your sprite sheet here (which will make things easier to animate) or you can just cheat like we did for this tutorial and add a standalone sprite sheet just for the purpose of displaying here on the character select screen. The contents here aren't important, just that you have something that will tell the player that they have selected your new character. Position this character accordingly. Of course all of this step only applies if you want to keep the default character/level select screen. You may also use CharacterAnimations to animate your selected character sprites for this scene.
 
-<img width="317" height="532" alt="image" src="https://github.com/user-attachments/assets/65bc9d8e-6717-420f-893d-38fb068e4844" />
+<img alt="image" src="https://github.com/user-attachments/assets/65bc9d8e-6717-420f-893d-38fb068e4844" />
 
-<img width="1039" height="737" alt="image" src="https://github.com/user-attachments/assets/94104a1b-1d97-46d8-afba-e11448027ba6" />
+<img alt="image" src="https://github.com/user-attachments/assets/94104a1b-1d97-46d8-afba-e11448027ba6" />
 
 NOTE: Order of the nodes is important and is used to decide which element to show in CharacterSelect.gd -- if you need multiples things for one character on the screen, mimic what is going on with SonicAndTails -- create a separate Node2D to act as a parent for your Feels-specific visual elements. Now the script will control the appearance of that parent instead of the specific Feels sprite object. Always make sure the root node for your character selection matches the order in the CharacterSelect.gd characterLabels array (which we will set in the step below).
 
 6. Open Scripts/Level/CharacterSelect.gd and add your character to the `characters` dictionary. Be sure to also include a label in characterLabels that represents your new character selection. You *may* also make additional entries for any partner character setups you want to include similar to how Sonic And Tails works.
 
-<img width="1346" height="249" alt="image" src="https://github.com/user-attachments/assets/5bbf7443-6c34-4561-ab41-1632cec7e884" />
+<img alt="image" src="https://github.com/user-attachments/assets/5bbf7443-6c34-4561-ab41-1632cec7e884" />
 
 Now add your character selections to the match-case block responsible for relating character selections here to the global character objects from Globals.gd.
 
@@ -38,24 +38,24 @@ Now add your character selections to the match-case block responsible for relati
 that defines arrays of idle animations per character and add a set for your new character. Be sure to add a comma after what was previously the
 last entry in this array.
 
-<img width="1240" height="616" alt="image" src="https://github.com/user-attachments/assets/0446860b-cd61-4899-bf54-b0e25b7840b0" />
+<img alt="image" src="https://github.com/user-attachments/assets/0446860b-cd61-4899-bf54-b0e25b7840b0" />
 
 8. Open Scripts/Misc/HUD.gd and add a label for your new character here as well.
 
-<img width="1240" height="616" alt="image" src="https://github.com/user-attachments/assets/ed0fa364-efd6-4eea-960b-8b47f3874d7c" />
+<img alt="image" src="https://github.com/user-attachments/assets/ed0fa364-efd6-4eea-960b-8b47f3874d7c" />
 
 9. Test it out!
 
-<img width="1282" height="928" alt="image" src="https://github.com/user-attachments/assets/9496eff3-a820-47b2-8c1f-31ab6fb468c8" />
+<img alt="image" src="https://github.com/user-attachments/assets/9496eff3-a820-47b2-8c1f-31ab6fb468c8" />
 
 Oh, Feels is just light blue Sonic without instashield or drop dash. Well that's natural since in 4.3, abilities are set per character in the individual state scripts. You didn't expect us to make a full-blown Feels sprite sheet for this tutorial did you? You might also notice the life icon at the bottom left is showing Shadow. This is because Shadow has been part of our UI graphics for a long enough period of time that he has already basically been designated as our fifth character. The easiest way to fix that in this version will be to go to Graphics/HUD/hud_lives.png and manually edit Shadow's position to show your character instead. This may be improved in the future so that characters are standalone enough to provide their own HUD graphics.
 
-<img width="592" height="982" alt="image" src="https://github.com/user-attachments/assets/00eb459b-6d7b-4e02-af50-4ce9cbc93a4a" />
+<img alt="image" src="https://github.com/user-attachments/assets/00eb459b-6d7b-4e02-af50-4ce9cbc93a4a" />
 
 (No, I don't know why Sonic and tails have multiple entries)
 
 And here we go.
 
-<img width="1282" height="928" alt="image" src="https://github.com/user-attachments/assets/41c7e6f5-b6a2-4645-9160-c3920a8ebafc" />
+<img alt="image" src="https://github.com/user-attachments/assets/41c7e6f5-b6a2-4645-9160-c3920a8ebafc" />
 
 <FULL TUTORIAL COMING LATER TO PLAYER-REFACTOR BRANCH> you can go to Normal.gd to add ground abilities, and/or go to Air.gd to add double-jump abilities. Character abilities can be as simple as a double jump or as complex as you can conceive. The upcoming Player Refactor work will do more to make it so that you don't have to touch pre-coded state objects (which makes it harder to maintain your code as well as to take new changes from the engine as they become available) and instead keep all of your per-character action code with your character.
