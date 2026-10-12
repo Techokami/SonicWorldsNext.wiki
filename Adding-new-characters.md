@@ -5,7 +5,7 @@ Unfortunately, the process of adding characters is currently pretty difficult, s
 
 <img alt="image" src="https://github.com/user-attachments/assets/bb03989f-5b43-49aa-8e34-3f79be42c112" />
 
-2. Open your duplicated scene (Graphics/PlayerAnimations/Feels.tscn). Assuming the character has similar proportions to Sonic, your first step after duplicating the scene will be to start editing the graphics resources used for the character's sprite and perhaps adjust animations in the AnimationPlayer object to create new animations, cull animations not relevant to the character, edit existing animations, as well as just clean up the animations that were already there. If you want to use included gimmicks in your project, you should make sure your AnimationPlayer keeps any animations related to those gimmicks. If your sprite sheet doesn't have the needed frames you will either need to use proxy animations in the interim or create your own. If you delete animations simply because you don't have sprite animation for them, you will break anything that relies on those animations. Animations are complicated and will very likely represent the majority of your time spent on character work in this project, so you need to build a solid understanding of Sprite2D (especially what Animation->Hframes and Vframes mean as well as how to expand your sprite sheet if needed, or the Offset property to adjust the offset of your sprite) and AnimationPlayer to get the most out of making your characters. Additionally, there are other nodes that can be helpful. For example, if you want to make new animations for a gimmick of your own that works similarly to horizontal bars from Mushroom Hill Zone or the vertical pylon from Flying Battery Zone, you can use the CenterReference node to adjust the positions of the hitbox and the shield. Plus, you can use CrouchBox if you want to adjust their hitbox offset when crouching (this is not really practical and it's gonna be removed in the upcoming player refactor). You can also set the super palette in the Sprite2D under the Material property, but keep in mind that the first row of the palette must contain the colors of your base sprite to make the super palettes work.
+2. Open your duplicated scene (Graphics/PlayerAnimations/Feels.tscn). Assuming the character has similar proportions to Sonic, your first step after duplicating the scene will be to start editing the graphics resources used for the character's sprite and perhaps adjust animations in the AnimationPlayer object to create new animations, cull animations not relevant to the character, edit existing animations, as well as just clean up the animations that were already there. If you want to use included gimmicks in your project, you should make sure your AnimationPlayer keeps any animations related to those gimmicks. If your sprite sheet doesn't have the needed frames you will either need to use proxy animations in the interim or create your own. If you delete animations simply because you don't have sprite animation for them, you will break anything that relies on those animations. Animations are complicated and will very likely represent the majority of your time spent on character work in this project, so you need to build a solid understanding of Sprite2D (especially what Animation->Hframes and Vframes mean as well as how to expand your sprite sheet if needed, or the Offset property to adjust the offset of your sprite) and AnimationPlayer to get the most out of making your characters. Additionally, there are other nodes that can be helpful. For example, there's the CenterReference node that can be used to adjust the position of the hitbox and the shield if you want to make new animations for a gimmick of your own that works similarly to horizontal bars from Mushroom Hill Zone or the vertical pylon from Flying Battery Zone. There's also a CrouchBox if you want to adjust the player's hitbox offset when crouching (this is not really practical and it's going to be removed in the upcoming PlayerRefactor).
 
 <img alt="image" src="https://github.com/user-attachments/assets/78def924-43b5-4472-a107-9ada828ec8fa" />
 
@@ -56,8 +56,24 @@ Oh, Feels is just light blue Sonic without insta-shield, drop dash or super peel
 
 (No, I don't know why Sonic and Tails have multiple entries.)
 
-And here we go.
+Also don't forget the graphics for the monitor life icons and the goalpost
+
+[Needs two screenshots for the monitor spritesheet and the goalpost spritesheet]
+
+Optionally, if you want to set up the super palette for the player, you can get to Player.gd, and in the _ready function where the super palettes are initialized per character in a match case (yes, this part will also get resolved in the PlayerRefactor), you can manually set the parameters for the super palette of your character, including the palette texture.
+
+```GDScript
+            Global.CHARACTERS.FEELS:
+                # Keep in mind that shader texture sizes need to be to the power of 2
+                playerPal.set_shader_parameter("amount", 4)
+                playerPal.set_shader_parameter("palRows", 16)
+                playerPal.set_shader_parameter("row", 0)
+# This just sets the palette texture to the super sonic palette, but it might not work since Feels' colors don't align with the first row of colors
+                playerPal.set_shader_parameter("paletteTexture", load("res://Graphics/Palettes/SuperSonicPal.png"))
+```
+
+And here we go!
 
 <img alt="image" src="https://github.com/user-attachments/assets/41c7e6f5-b6a2-4645-9160-c3920a8ebafc" />
 
-<FULL TUTORIAL COMING LATER TO PLAYER-REFACTOR BRANCH> You can go to Normal.gd to add ground abilities, and/or go to Air.gd to add double-jump abilities. Character abilities can be as simple as a double jump or as complex as you can conceive. The upcoming Player Refactor work will do more to make it so that you don't have to touch pre-coded state objects (which makes it harder to maintain your code as well as to take new changes from the engine as they become available) and instead keep all of your per-character action code with your character, so stay tuned...
+<FULL TUTORIAL COMING LATER TO PLAYER-REFACTOR BRANCH> After that, you can go to Normal.gd to add ground abilities, and/or go to Air.gd to add double-jump abilities. Character abilities can be as simple as a double jump or as complex as you can conceive. The upcoming Player Refactor work will do more to make it so that you don't have to touch pre-coded state objects (which makes it harder to maintain your code as well as to take new changes from the engine as they become available) and instead keep all of your per-character action code with your character, so stay tuned...
