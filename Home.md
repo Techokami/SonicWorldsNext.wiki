@@ -8,4 +8,4 @@ Additionally, you can review detailed information on internal properties and met
 
 This wiki is currently very incomplete and people are encouraged to explore the engine themselves rather than to rely entirely on the documentation here. Please be aware that this wiki is updated by volunteers and may not always be up to date with the current development version of the engine. Anyone without wiki editing access are encouraged to make threads on the discussion boards if they find gaps in that mission such as out of date documentation and parts of documentation that they feel are lacking.
 
-Current version targeted by the wiki: 4.3-release
+Current framework version targeted by the wiki: 4.3-release
