@@ -35,10 +35,10 @@ Select the 'HUD' object in the node tree and you will see some script variables 
 
 Additionally, if you don't want to play the level title card at all when starting the level, you can toggle 'Play Level Card'.
 
-Note: A bit unrelated to the title card, but if you're wondering what the 'Focus Player' property does, it's just used to track the ring count of the player with the specified index. Usually you'd wanna leave it 0 to track the ring count of the first player, that is unless you implement a two-screen multiplayer mode where you track the ring count of the second player in the hud of the second screen.
+Note: A bit unrelated to the title card, but if you're wondering what the 'Focus Player' property does, it's just used to track the ring count of the player with the specified index. Usually you'd want to leave it 0 to track the ring count of the first player, that is unless you implement a two-screen multiplayer mode where you track the ring count of the second player in the hud of the second screen.
 
-## *Next* Steps
-From here, it's on you to decide what is going to go into your stage. It is recommended that you start with a tilemap layer similar to what you see in the 'Default' node of BaseZone.tscn -- the tilemap layer is generally going to form the majority of the terrain in most levels.
+## Next Steps
+From here, it's on you to decide what is going to go into your stage. It is recommended that you start with a tilemap layer similar to what you see in BaseZone.tscn -- tilemap layers are generally going to form the majority of the terrain in most levels.
 
 ## Making your level playable
 In order to make your level playable, you need to first load into the scene. You can of course play the scene from Godot using the 'Play Scene' button at the top right of the editor or by pressing F6 on your keyboard, but you probably want to be able to get there from either the level select tool or by completing another level. For the sake of these examples, we'll assume your level is named "Overused Hill Zone".
@@ -68,20 +68,20 @@ After that, you're gonna have something that looks like this:
 
 Now if you load into the game normally, Overused Hill Zone will be selectable from the list and picking it will take you to your new level.
 
-Note: Make sure the position of the level path in 'Level Paths' matches the position of its label in the 'Level Labels' list above it. If the positions are wrong, you might find yourself selecting the name of your level only to go to a completely different level, lol.
+Note: Make sure the position of the level path in 'Level Paths' matches the position of its label in the 'Level Labels' list above it. If the positions are wrong, you might find yourself selecting the name of your level only to go to a completely different level, and you don't want that.
 
 ### Setting it as the follow up to another level
 
 For the sake of this example, let's assume you like BaseZone.tscn enough to want to keep it in the game as your first level.
 
-Open BaseZone.tscn, select the primary node 'BaseZone' the very top of the node tree, then look to the Inspector tab and in 'Next Zone', clear the field and write (or paste) the file path of your level scene in the empty field, and you're probably gonna have something like this:
+Open BaseZone.tscn, select the primary node 'BaseZone' the very top of the node tree, then look to the Inspector tab and in 'Next Zone', clear the field and write (or paste) the file path of your level scene in the empty field, and you're going to have something like this:
 
 <img width="377" height="91" alt="image" src="https://github.com/user-attachments/assets/9ceb6131-c9f2-4435-8e83-52197e46c345" />
 
 
 Now when you either reach the level-ending signpost or pop a capsule that you dropped into the stage, you will automatically transition to your new Overused Hill Zone.
 
-Of course, you can use whatever conditions you want to load into your new zone and can totally ignore the built-in stuff that queues up levels if you want. After all, changing the scene is as simple as figuring out a condition and calling...
+Of course, you can use whatever conditions you want to load into your new zone and can totally ignore the built-in stuff that queues up levels if you want. After all, changing the scene is as simple as figuring out a condition and calling:
 
 ```GDScript
 # As you know, the 'my_next_scene_file_path' variable should contain the file path of your level scene in a string.
