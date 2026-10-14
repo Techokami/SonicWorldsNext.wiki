@@ -1,6 +1,6 @@
-This is just a skeleton article for now.
+This page is for available physics layer bits that are used by the framework.
 
-# Collision Layers
+# Layer Bits
 
 ### 1-4 - Terrain Layers (simple)
 1. Top Solid - prevents players from entering from above.
@@ -8,7 +8,7 @@ This is just a skeleton article for now.
 3. Right Solid - prevents players from entering from the right.
 4. Bottom Solid - prevents players from entering from below.
 
-For most tiles on the default layer and for hard platforms that you don't want the player passing through in any way, you should have all
+For most tiles on the default layer and for hard platforms and objects that you don't want the player passing through in any way, you should have all
 four of these layers turned on in the 'Layer' section of your configuration.
 
 For tiles and other objects that you want players to be able to jump through but still stand on, you want to use only layer 1 for the 'Layer' section.
@@ -37,39 +37,35 @@ Layer 14 is the object layer. The player collision interacts with it (IE player 
 
 DW's note: I'm not entirely sure what it is used for. It's on the bridge's kinematicbody2d object as both mask and layer, but it also has collision layer 1 for both layers as well, so it's going to interact with the player's floor scanner anyway.
 
-Quartz' note: Not even sure if this layer makes an object fully solid or not, some objects have this layer only and other objects have other layers..
+Quartz' note: I'm even sure if this layer makes an object fully solid or not, some objects have this layer only and other objects have other layers.
 
 ### 15 - Enemy
-Layer 15 is the enemies layer.
-
-DW's note: Not actually sure this layer really does anything. Collision with the player for most enemies seems to be handled by a PlayerCheck area which just has a mask for the player layer (13).
-
-Quartz' note: I don't think it even does anything, but can it be useful for smth?
+Layer 15 is the enemies layer. It's currently unused, but you can use it for things like enemy interactions, for example. (An alternative would be using the "Enemy" scene group, but this is off-topic to collision layers.)
 
 ### 16 - Solid if not rolling
-Layer 16 will block players that aren't rolling. A potential example would be a breakable wall that would either be obliterated when a player rolls into it while moving quickly or forces the player back into a standing position if the player rolls into it while moving slowly.
+Layer 16 will block players that aren't rolling. A potential example would be a breakable wall that would either be obliterated when a player rolls into it while moving quickly or forces the player back into a standing position if the player rolls into it while moving slowly. (A script would be needed to handle destruction, otherwise the player will easily pass through the wall.)
 
 ### 17 - Block players without changing physics
-Basically blocks players without changing their velocity, aka the player won't lose velocity upon collision, useful if you want your objects to keep detecting the player to handle things like destruction (like for breakable walls and blocks) if you set it on another layer that makes it solid only in certain conditions. (ie. Layers 16, 19 or 21)
+Basically blocks players without changing their velocity, which means the player won't lose velocity upon collision. This is useful if you want your objects to keep detecting the player to handle things like destruction (like for breakable walls and blocks and monitors) if you set it on another layer that makes it solid only in certain conditions. (ie. Layers [16](https://github.com/Techokami/SonicWorldsNext/wiki/Collision-Layers-and-Masks#16---solid-if-not-rolling), [19](https://github.com/Techokami/SonicWorldsNext/wiki/Collision-Layers-and-Masks#19---solid-if-not-knuckles) or [21](https://github.com/Techokami/SonicWorldsNext/wiki/Collision-Layers-and-Masks#21---solid-if-not-rolling-or-not-knuckles))
 
 ### 18 - Solid if not on the floor
-Quartz' note: I don't think this one is used..
+This layer goes unused...
 
 ### 19 - Solid if not Knuckles
 If an object is on layer 19, it will be treated like a solid wall unless the player is Knuckles. This way you can make a wall that blocks most player characters, but will allow Knuckles to pass through without losing speed at which point you'll usually do something like blow it to smithereens.
 
-Quartz' note: This might get eventually replaced by a break power mechanic in the upcoming Player Refactor..
+Quartz' note: This might get eventually replaced by a break power mechanic in the upcoming Player Refactor.
 
 ### 20 - Damage Entities
-This layer is used by objects (like enemies and monitors) to detect whether the player can cause damage or not, and for other stuff that can cause damage and reflect enemy projectiles like the insta-shield and Tails' tails when flying.
+This layer is used by objects (like enemies and monitors) to detect whether the player can cause damage or not, and for other objects that can cause damage and reflect enemy projectiles like the insta-shield and Tails' tails when flying.
 
 ### 21 - Solid if not Rolling or not Knuckles
-Similar to 16 and 19, but either rolling or being Knuckles will let you pass through it. A hypothetical example would be some rectangular box obstacles in Marble Garden Zone that you can either spin through or walk through if Knuckles and then the obstacle is destroyed (as usual, you need a script or something to actually handle the destruction).
+Similar to [16](https://github.com/Techokami/SonicWorldsNext/wiki/Collision-Layers-and-Masks#16---solid-if-not-rolling) and [19](https://github.com/Techokami/SonicWorldsNext/wiki/Collision-Layers-and-Masks#19---solid-if-not-knuckles), but either rolling or being Knuckles will let you pass through it. A hypothetical example would be some rectangular box obstacles in Marble Garden Zone that you can either spin through or walk through if Knuckles and then the obstacle is destroyed (as usual, you need a script or something to actually handle the destruction as previously mentioned).
 
 ### 22 - Crusher
-Used for objects that are intended to crush the player (like the punchy vine things from Mystic Cave or ironic falling one-up monitors). Rather than zipping if the player's top sensor and bottom sensor are covered, if one of the objects covering them is on the crush layer then the player gets instantly killed instead.
+Used for objects that are intended to crush the player (like the crushers from Metropolis Zone). Rather than zipping if the player's top sensor and bottom sensor are covered, if two of the objects covering them is on the crush layer then the player gets instantly killed instead.
 
 ### 23 - Water Surface
 If an object is in this layer, it gets treated like a solid floor unless the player's velocity falls under a certain threshold, it's used for basic objects that can be put above water to simulate running over water surface like in Base Zone 1.
 
-Quartz' note: I think the water surface object in Base Zone 1 should be a scene so that it can be easily reused across other levels..
+Quartz' note: I think the water surface object in Base Zone 1 should be saved as a scene so that it can be easily reused across other levels.
